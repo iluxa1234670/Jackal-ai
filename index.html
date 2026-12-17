@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#101116">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="JACKAL AI">
+  <title>JACKAL AI</title>
+  <style>
+    :root{color-scheme:dark;--bg:#101116;--panel:#171920;--panel2:#20232d;--line:#2c303b;--text:#f4f5f8;--muted:#9ba2b2;--accent:#b8f36b;--accent2:#d5ff9b;--danger:#ff7777}
+    *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;height:100dvh;overflow:hidden}
+    button,input,textarea{font:inherit}button{cursor:pointer;color:inherit}
+    .app{height:100dvh;display:grid;grid-template-columns:280px 1fr;max-width:1500px;margin:auto}
+    aside{background:#13151b;border-right:1px solid var(--line);padding:18px 14px;display:flex;flex-direction:column;min-height:0}
+    .brand{display:flex;align-items:center;gap:11px;padding:4px 7px 22px}.logo{width:38px;height:38px;border-radius:13px;background:var(--accent);color:#111;display:grid;place-items:center;font-size:23px;font-weight:900}.brand strong{letter-spacing:2px;font-size:15px}.brand small{display:block;color:var(--muted);font-size:11px;letter-spacing:1.6px}
+    .new{width:100%;border:1px solid #444a57;background:var(--panel2);border-radius:12px;padding:11px;text-align:left}.new:hover,.chatitem:hover{background:#282c37}
+    .section{font-size:11px;color:var(--muted);letter-spacing:1.2px;margin:22px 8px 8px}.chats{overflow:auto;flex:1}.chatitem{width:100%;display:flex;align-items:center;gap:8px;border:0;background:transparent;text-align:left;padding:10px;border-radius:9px;color:#d9dce4;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.chatitem.active{background:#252a34}.chatitem span{overflow:hidden;text-overflow:ellipsis}.sidebottom{border-top:1px solid var(--line);padding-top:12px}.settingsbtn{width:100%;padding:10px;background:transparent;border:0;text-align:left;color:#c5cad5;border-radius:9px}
+    main{display:flex;flex-direction:column;min-width:0;min-height:0}.top{height:64px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 24px}.topname{font-weight:650;letter-spacing:.7px}.status{font-size:12px;color:var(--muted);display:flex;align-items:center;gap:7px}.dot{width:7px;height:7px;border-radius:50%;background:var(--accent)}
+    .messages{flex:1;overflow:auto;padding:28px 20px 24px}.welcome{max-width:720px;margin:10vh auto 0;text-align:center}.welcome .biglogo{width:62px;height:62px;border-radius:20px;background:var(--accent);color:#111;display:grid;place-items:center;font-size:35px;font-weight:900;margin:0 auto 20px}.welcome h1{font-size:32px;letter-spacing:2px;margin:0 0 7px}.welcome p{color:var(--muted);margin:0 0 28px}.suggestions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;text-align:left}.suggestion{background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:13px;color:#dce0e9;text-align:left}.suggestion small{display:block;color:var(--muted);margin-top:3px}
+    .thread{max-width:850px;margin:0 auto;display:flex;flex-direction:column;gap:22px}.msg{display:grid;grid-template-columns:34px 1fr;gap:12px}.avatar{width:32px;height:32px;border-radius:11px;background:var(--panel2);display:grid;place-items:center;font-weight:700}.msg.user .avatar{background:#343a48}.msgbody{min-width:0;padding-top:3px;white-space:pre-wrap;overflow-wrap:anywhere}.msgname{font-size:12px;color:var(--muted);margin-bottom:5px}.msgbody p{margin:0}.typing{color:var(--muted);font-style:italic}
+    .composerwrap{padding:12px 20px max(16px,env(safe-area-inset-bottom));}.composer{max-width:850px;margin:auto;background:var(--panel);border:1px solid #383d49;border-radius:17px;padding:10px;display:flex;align-items:flex-end;gap:8px}.composer textarea{flex:1;resize:none;max-height:160px;min-height:42px;border:0;outline:0;background:transparent;color:var(--text);padding:10px 7px}.send{width:42px;height:42px;border:0;border-radius:12px;background:var(--accent);color:#111;font-size:19px;font-weight:800}.send:disabled{opacity:.45}.hint{text-align:center;color:#747b89;font-size:11px;margin:8px auto 0;max-width:850px}
+    .modalback{position:fixed;inset:0;background:#0009;display:none;align-items:center;justify-content:center;padding:18px;z-index:5}.modalback.show{display:flex}.modal{width:min(520px,100%);background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:20px;max-height:85dvh;overflow:auto}.modal h2{margin:0 0 14px}.field{display:block;margin:14px 0}.field span{display:block;color:var(--muted);font-size:12px;margin-bottom:6px}.field input,.field textarea{width:100%;background:#101218;border:1px solid var(--line);border-radius:10px;color:var(--text);padding:11px;outline:none}.field textarea{min-height:80px;resize:vertical}.modalactions{display:flex;justify-content:flex-end;gap:8px;margin-top:18px}.secondary,.primary{padding:10px 14px;border-radius:10px;border:1px solid var(--line);background:var(--panel2)}.primary{background:var(--accent);color:#111;border-color:var(--accent);font-weight:700}.note{font-size:12px;color:var(--muted);background:#101218;padding:11px;border-radius:10px}
+    @media(max-width:700px){.app{grid-template-columns:1fr}aside{display:none}.top{height:56px;padding:0 16px}.messages{padding:20px 15px}.welcome{margin:9vh auto 0}.welcome h1{font-size:27px}.suggestions{grid-template-columns:1fr}.composerwrap{padding-left:12px;padding-right:12px}.status{font-size:11px}}
+  </style>
+</head>
+<body>
+<div class="app">
+  <aside>
+    <div class="brand"><div class="logo">J</div><div><strong>JACKAL AI</strong><small>THINK DIFFERENT</small></div></div>
+    <button class="new" id="newChat">＋ Новый чат</button>
+    <div class="section">ИСТОРИЯ</div>
+    <div class="chats" id="chatList"></div>
+    <div class="sidebottom"><button class="settingsbtn" id="openSettings">⚙ Настройки</button></div>
+  </aside>
+  <main>
+    <header class="top"><div class="topname">JACKAL <span style="color:var(--accent)">AI</span></div><div class="status"><i class="dot"></i><span id="statusText">Готов к работе</span></div></header>
+    <section class="messages" id="messages">
+      <div class="welcome" id="welcome">
+        <div class="biglogo">J</div><h1>JACKAL AI</h1><p>Твой ИИ. Твои правила.</p>
+        <div class="suggestions">
+          <button class="suggestion" data-prompt="Объясни сложную тему простыми словами">Объяснить тему<small>Разобраться без лишней воды</small></button>
+          <button class="suggestion" data-prompt="Помоги придумать идею для проекта">Придумать идею<small>От первой мысли до плана</small></button>
+          <button class="suggestion" data-prompt="Помоги написать и проверить код">Написать код<small>Разработка и отладка</small></button>
+          <button class="suggestion" data-prompt="Давай обсудим интересную философскую тему">Обсудить идею<small>Подискутировать и подумать</small></button>
+        </div>
+      </div>
+      <div class="thread" id="thread"></div>
+    </section>
+    <div class="composerwrap">
+      <div class="composer"><textarea id="prompt" rows="1" placeholder="Напиши JACKAL AI..." aria-label="Сообщение"></textarea><button class="send" id="send" aria-label="Отправить">↑</button></div>
+      <div class="hint">JACKAL AI может ошибаться. Проверяй важную информацию.</div>
+    </div>
+  </main>
+</div>
+<div class="modalback" id="settingsModal">
+  <div class="modal">
+    <h2>Настройки JACKAL</h2>
+    <label class="field"><span>Адрес API (HTTPS)</span><input id="endpoint" placeholder="https://your-worker.example.com/v1/chat/completions"></label>
+    <label class="field"><span>Название модели (если требуется)</span><input id="model" placeholder="Например, модель твоего провайдера"></label>
+    <label class="field"><span>Системная инструкция</span><textarea id="system">Ты JACKAL AI — умный, прямой и дружелюбный собеседник. Отвечай естественно, по делу, без шаблонных вступлений. Не поддакивай автоматически: если пользователь ошибается, спокойно объясни почему.</textarea></label>
+    <div class="note">Для настоящих ответов нужен совместимый API-сервер. Не вставляй секретный API-ключ сюда или в этот HTML: публичный сайт не умеет безопасно хранить секреты. Подключим ключ через серверную функцию отдельно.</div>
+    <div class="modalactions"><button class="secondary" id="closeSettings">Закрыть</button><button class="primary" id="saveSettings">Сохранить</button></div>
+  </div>
+</div>
+<script>
+(() => {
+  const $ = id => document.getElementById(id);
+  const STORE = 'jackal-ai-v1';
+  let data;
+  try { data = JSON.parse(localStorage.getItem(STORE)) || {}; } catch { data = {}; }
+  data.chats ||= [];
+  data.current ||= null;
+  data.endpoint ||= '';
+  data.model ||= '';
+  data.system ||= 'Ты JACKAL AI — умный, прямой и дружелюбный собеседник. Отвечай естественно, по делу, без шаблонных вступлений. Не поддакивай автоматически: если пользователь ошибается, спокойно объясни почему.';
+  let busy = false;
+  const save = () => localStorage.setItem(STORE, JSON.stringify(data));
+  const active = () => data.chats.find(c => c.id === data.current);
+  const makeChat = () => {
+    const c = {id: Date.now().toString(36)+Math.random().toString(36).slice(2,6), title:'Новый чат', messages:[]};
+    data.chats.unshift(c); data.current=c.id; save(); render(); $('prompt').focus();
+  };
+  function render(){
+    const c=active();
+    $('chatList').innerHTML='';
+    data.chats.forEach(chat=>{
+      const b=document.createElement('button'); b.className='chatitem'+(chat.id===data.current?' active':'');
+      const s=document.createElement('span'); s.textContent='◦ '+chat.title; b.append(s);
+      b.onclick=()=>{data.current=chat.id;save();render();}; $('chatList').append(b);
+    });
+    $('thread').innerHTML='';
+    $('welcome').style.display=c && c.messages.length?'none':'block';
+    if(c) c.messages.forEach(m=>{
+      const wrap=document.createElement('div'); wrap.className='msg '+(m.role==='user'?'user':'assistant');
+      const av=document.createElement('div'); av.className='avatar'; av.textContent=m.role==='user'?'Я':'J';
+      const body=document.createElement('div'); body.className='msgbody';
+      const name=document.createElement('div'); name.className='msgname'; name.textContent=m.role==='user'?'Вы':'JACKAL AI';
+      const p=document.createElement('p'); p.textContent=m.content; body.append(name,p); wrap.append(av,body); $('thread').append(wrap);
+    });
+    $('messages').scrollTop=$('messages').scrollHeight;
+  }
+  async function send(text){
+    text=(text||'').trim(); if(!text||busy)return;
+    if(!active()) makeChat();
+    const c=active(); c.messages.push({role:'user',content:text});
+    if(c.messages.length===1)c.title=text.slice(0,34)+(text.length>34?'…':'');
+    $('prompt').value=''; resize(); busy=true; $('send').disabled=true; $('statusText').textContent='Думаю…'; save(); render();
+    try{
+      if(!data.endpoint){
+        await new Promise(r=>setTimeout(r,450));
+        c.messages.push({role:'assistant',content:'Интерфейс JACKAL AI работает. Чтобы я отвечал настоящей ИИ-моделью, нужно подключить сервер API в настройках. Следующий шаг — настроить бесплатный или условно-бесплатный провайдер и безопасный серверный прокси. API-ключ нельзя помещать в публичный HTML.'});
+      } else {
+        const response=await fetch(data.endpoint,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({model:data.model||undefined,messages:[{role:'system',content:data.system},...c.messages.map(m=>({role:m.role,content:m.content}))]})});
+        if(!response.ok)throw new Error('Сервер ответил '+response.status);
+        const result=await response.json();
+        const answer=result.choices?.[0]?.message?.content || result.output_text || result.response || 'Сервер вернул пустой ответ.';
+        c.messages.push({role:'assistant',content:typeof answer==='string'?answer:JSON.stringify(answer)});
+      }
+    }catch(e){c.messages.push({role:'assistant',content:'Не удалось получить ответ от API: '+e.message+'. Проверь адрес сервера и его настройки.'});}
+    finally{busy=false;$('send').disabled=false;$('statusText').textContent='Готов к работе';save();render();$('prompt').focus();}
+  }
+  function resize(){const t=$('prompt');t.style.height='auto';t.style.height=Math.min(t.scrollHeight,160)+'px';}
+  $('send').onclick=()=>send($('prompt').value);
+  $('prompt').addEventListener('input',resize);
+  $('prompt').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();send($('prompt').value);}});
+  $('newChat').onclick=makeChat;
+  document.querySelectorAll('[data-prompt]').forEach(b=>b.onclick=()=>send(b.dataset.prompt));
+  $('openSettings').onclick=()=>{$('endpoint').value=data.endpoint;$('model').value=data.model;$('system').value=data.system;$('settingsModal').classList.add('show');};
+  $('closeSettings').onclick=()=>$('settingsModal').classList.remove('show');
+  $('saveSettings').onclick=()=>{data.endpoint=$('endpoint').value.trim();data.model=$('model').value.trim();data.system=$('system').value.trim()||data.system;save();$('settingsModal').classList.remove('show');};
+  $('settingsModal').addEventListener('click',e=>{if(e.target===$('settingsModal'))$('settingsModal').classList.remove('show');});
+  if(!active()&&data.chats.length===0)makeChat();else if(!active())data.current=data.chats[0].id;
+  render();
+})();
+</script>
+</body>
+</html>
